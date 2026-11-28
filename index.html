@@ -1,0 +1,924 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Teste de Perfil Sensorial (VAC) — Visual, Auditivo e Cinestésico</title>
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Fonte Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    /* Transições suaves para cards e barras */
+    .fade-slide-enter {
+      animation: fadeSlideIn 0.28s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    @keyframes fadeSlideIn {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .bar-fill {
+      transition: width 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* Evita destaque azul indesejado ao tocar em mobile */
+    button {
+      -webkit-tap-highlight-color: transparent;
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans antialiased min-h-screen flex flex-col selection:bg-indigo-100 selection:text-indigo-900">
+
+  <!-- Toast de notificação (substitui qualquer uso de alert) -->
+  <div id="toast" role="status" aria-live="polite" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 translate-y-3 transition-all duration-300">
+    <div class="bg-slate-900 text-white text-sm font-medium px-4 py-2.5 rounded-full shadow-lg flex items-center gap-2">
+      <svg class="w-4 h-4 text-emerald-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+      </svg>
+      <span id="toast-message">Resultado copiado!</span>
+    </div>
+  </div>
+
+  <!-- Container principal centralizado -->
+  <main class="flex-1 w-full max-w-2xl mx-auto px-4 sm:px-6 py-8 sm:py-12 flex flex-col justify-center">
+
+    <!-- ==================== TELA 1: INÍCIO ==================== -->
+    <section id="screen-start" class="fade-slide-enter">
+      <div class="bg-white rounded-3xl shadow-sm border border-slate-200/80 p-6 sm:p-10">
+        <!-- Badges dos 3 canais -->
+        <div class="flex flex-wrap items-center gap-2 mb-6">
+          <span class="inline-flex items-center gap-1.5 text-xs font-semibold px-3 py-1 rounded-full bg-indigo-50 text-indigo-700 border border-indigo-100">
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M2.036 12.322a1.012 1.012 0 010-.639C3.423 7.51 7.36 4.5 12 4.5c4.638 0 8.573 3.007 9.963 7.178.07.207.07.431 0 .639C20.577 16.49 16.64 19.5 12 19.5c-4.638 0-8.573-3.007-9.963-7.178z" />
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+            </svg>
+            Visual
+          </span>
+          <span class="inline-flex items-center gap-1.5 text-xs font-semibold px-3 py-1 rounded-full bg-amber-50 text-amber-800 border border-amber-200/70">
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19.114 5.636a9 9 0 010 12.728M16.463 8.288a5.25 5.25 0 010 7.424M6.75 8.25l4.72-4.72a.75.75 0 011.28.53v15.88a.75.75 0 01-1.28.53l-4.72-4.72H4.51c-.88 0-1.704-.507-1.938-1.354A9.01 9.01 0 012.25 12c0-.83.112-1.633.322-2.396C2.806 8.756 3.63 8.25 4.51 8.25H6.75z" />
+            </svg>
+            Auditivo
+          </span>
+          <span class="inline-flex items-center gap-1.5 text-xs font-semibold px-3 py-1 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-100">
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M10.05 4.575a1.575 1.575 0 10-3.15 0v3m3.15-3v-1.5a1.575 1.575 0 013.15 0v1.5m-3.15 0l.075 5.925m3.075.75V4.575m0 0a1.575 1.575 0 013.15 0V15M6.9 7.575a1.575 1.575 0 10-3.15 0v8.175a6.75 6.75 0 006.75 6.75h2.018a5.25 5.25 0 003.712-1.538l1.732-1.732a5.25 5.25 0 001.538-3.712l.003-2.024a.668.668 0 01.198-.471 1.575 1.575 0 10-2.228-2.228 3.818 3.818 0 00-1.12 2.687M6.9 7.575V12m6.27 4.318A4.49 4.49 0 0116.35 15" />
+            </svg>
+            Cinestésico
+          </span>
+        </div>
+
+        <h1 class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight leading-tight">
+          Teste de Perfil Sensorial (VAC)
+        </h1>
+        <p class="mt-3 text-slate-600 text-base leading-relaxed">
+          Descubra qual canal sensorial predomina na sua forma de perceber o mundo, aprender e se comunicar: 
+          <strong class="text-slate-800">Visual</strong>, <strong class="text-slate-800">Auditivo</strong> ou <strong class="text-slate-800">Cinestésico</strong>. 
+          O questionário conta com <strong class="text-slate-800">30 afirmações embaralhadas</strong> para evitar viés nas respostas.
+        </p>
+
+        <!-- Seletor de Modo de Resposta -->
+        <div class="mt-7">
+          <p class="text-sm font-semibold text-slate-700 mb-3">Escolha o modo de resposta:</p>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3" role="radiogroup" aria-label="Modo de resposta">
+            <!-- Opção 1: Clássico -->
+            <label id="label-mode-classic" class="relative flex flex-col p-4 rounded-2xl border-2 border-indigo-600 bg-indigo-50/40 cursor-pointer transition-all hover:border-indigo-400">
+              <input type="radio" name="quiz-mode" value="classic" checked class="sr-only" />
+              <div class="flex items-center justify-between gap-2">
+                <span class="font-semibold text-slate-900 text-sm">Modo Clássico</span>
+                <span class="mode-dot w-4 h-4 rounded-full border-2 border-indigo-600 flex items-center justify-center shrink-0">
+                  <span class="w-2 h-2 rounded-full bg-indigo-600"></span>
+                </span>
+              </div>
+              <span class="text-xs font-medium text-indigo-700 mt-1">Sim / Não</span>
+              <p class="text-xs text-slate-500 mt-1.5 leading-relaxed">
+                Fiel ao formato original do livro. Sim = 1 ponto, Não = 0 pontos (máx. 10 por perfil).
+              </p>
+            </label>
+
+            <!-- Opção 2: Preciso -->
+            <label id="label-mode-precise" class="relative flex flex-col p-4 rounded-2xl border-2 border-slate-200 bg-white cursor-pointer transition-all hover:border-slate-300">
+              <input type="radio" name="quiz-mode" value="precise" class="sr-only" />
+              <div class="flex items-center justify-between gap-2">
+                <span class="font-semibold text-slate-900 text-sm">Modo Preciso</span>
+                <span class="mode-dot w-4 h-4 rounded-full border-2 border-slate-300 flex items-center justify-center shrink-0">
+                  <span class="w-2 h-2 rounded-full bg-transparent"></span>
+                </span>
+              </div>
+              <span class="text-xs font-medium text-slate-600 mt-1">Não / Às vezes / Sim</span>
+              <p class="text-xs text-slate-500 mt-1.5 leading-relaxed">
+                Reduz empates entre perfis. Não = 0, Às vezes = 1, Sim = 2 pontos (máx. 20 por perfil).
+              </p>
+            </label>
+          </div>
+        </div>
+
+        <!-- Botão Iniciar -->
+        <div class="mt-8 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+          <div class="flex items-center gap-2 text-xs text-slate-500">
+            <svg class="w-4 h-4 text-slate-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6h4.5m4.5 0a9 9 0 11-18 0 9 9 0 0118 0z" />
+            </svg>
+            <span>Leva cerca de 2 a 3 minutos</span>
+          </div>
+          <button id="btn-start" type="button" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-indigo-600 hover:bg-indigo-700 active:scale-[0.99] text-white font-semibold text-base px-7 py-3.5 rounded-2xl shadow-sm shadow-indigo-600/20 transition-all focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2">
+            <span>Iniciar Teste</span>
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TELA 2: QUESTIONÁRIO ==================== -->
+    <section id="screen-quiz" class="hidden">
+      <!-- Cabeçalho com barra de progresso -->
+      <div class="mb-5">
+        <div class="flex items-center justify-between text-sm mb-2">
+          <span id="progress-label" class="font-semibold text-slate-700">Pergunta 1 de 30</span>
+          <span id="progress-percent" class="font-semibold text-indigo-600">0%</span>
+        </div>
+        <div class="w-full h-2.5 bg-slate-200 rounded-full overflow-hidden">
+          <div id="progress-bar" class="h-full bg-indigo-600 rounded-full transition-all duration-300 ease-out" style="width: 0%"></div>
+        </div>
+      </div>
+
+      <!-- Card da Pergunta -->
+      <div id="question-card" class="bg-white rounded-3xl shadow-sm border border-slate-200/80 p-6 sm:p-10 fade-slide-enter">
+        <div class="flex items-center justify-between mb-6">
+          <span id="mode-badge" class="text-xs font-medium text-slate-500 bg-slate-100 px-3 py-1 rounded-full">
+            Modo Clássico
+          </span>
+          <span class="text-xs text-slate-400">Responda com sinceridade</span>
+        </div>
+
+        <!-- Texto da Afirmação -->
+        <div class="min-h-[104px] sm:min-h-[120px] flex items-center">
+          <h2 id="question-text" class="text-xl sm:text-2xl font-bold text-slate-900 leading-snug">
+            <!-- Preenchido via JS -->
+          </h2>
+        </div>
+
+        <!-- Botões de Resposta -->
+        <div id="answer-buttons" class="mt-8 grid gap-3">
+          <!-- Renderizado dinamicamente conforme o modo -->
+        </div>
+
+        <!-- Rodapé de Navegação -->
+        <div class="mt-8 pt-5 border-t border-slate-100 flex items-center justify-between">
+          <button id="btn-back" type="button" class="inline-flex items-center gap-1.5 text-sm font-semibold text-slate-500 hover:text-slate-800 px-3 py-2 -ml-3 rounded-xl hover:bg-slate-100 transition-colors disabled:opacity-35 disabled:pointer-events-none focus:outline-none focus:ring-2 focus:ring-slate-300">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M10.5 19.5L3 12m0 0l7.5-7.5M3 12h18" />
+            </svg>
+            <span>Voltar</span>
+          </button>
+
+          <button id="btn-cancel-quiz" type="button" class="text-xs font-medium text-slate-400 hover:text-slate-600 px-2.5 py-2 rounded-xl hover:bg-slate-100 transition-colors">
+            Voltar ao início
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TELA 3: RESULTADO ==================== -->
+    <section id="screen-result" class="hidden fade-slide-enter space-y-6">
+      <!-- Card Principal de Resultado -->
+      <div class="bg-white rounded-3xl shadow-sm border border-slate-200/80 p-6 sm:p-10">
+        <div class="text-center sm:text-left">
+          <span id="result-kicker" class="inline-block text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full bg-indigo-50 text-indigo-700 mb-3">
+            Resultado do Teste
+          </span>
+          <h2 id="result-title" class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">
+            <!-- Ex: Perfil Predominante: Visual -->
+          </h2>
+          <p id="result-subtitle" class="mt-2 text-slate-600 text-sm sm:text-base leading-relaxed">
+            <!-- Resumo curto -->
+          </p>
+        </div>
+
+        <!-- Barras de Pontuação dos 3 Canais -->
+        <div id="result-bars" class="mt-8 space-y-5">
+          <!-- Renderizado via JS -->
+        </div>
+
+        <!-- Características do(s) Perfil(is) Vencedor(es) -->
+        <div id="result-descriptions" class="mt-8 pt-6 border-t border-slate-100 space-y-4">
+          <!-- Renderizado via JS -->
+        </div>
+
+        <!-- Ações Finais -->
+        <div class="mt-8 pt-6 border-t border-slate-100 flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
+          <button id="btn-restart" type="button" class="flex-1 inline-flex items-center justify-center gap-2 bg-indigo-600 hover:bg-indigo-700 active:scale-[0.99] text-white font-semibold text-sm sm:text-base px-5 py-3.5 rounded-2xl shadow-sm shadow-indigo-600/20 transition-all focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M16.023 9.348h4.992v-.001M2.985 19.644v-4.992m0 0h4.992m-4.993 0l3.181 3.183a8.25 8.25 0 0013.803-3.7M4.031 9.865a8.25 8.25 0 0113.803-3.7l3.181 3.182m0-4.991v4.99" />
+            </svg>
+            <span>Refazer Teste</span>
+          </button>
+
+          <button id="btn-copy-result" type="button" class="inline-flex items-center justify-center gap-2 bg-slate-100 hover:bg-slate-200/80 text-slate-700 font-semibold text-sm px-5 py-3.5 rounded-2xl transition-colors focus:outline-none focus:ring-2 focus:ring-slate-300">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15.666 3.888A2.25 2.25 0 0013.5 2.25h-3c-1.03 0-1.9.693-2.166 1.638m7.332 0c.055.194.084.4.084.612v0a.75.75 0 01-.75.75H9a.75.75 0 01-.75-.75v0c0-.212.03-.418.084-.612m7.332 0c.646.049 1.288.11 1.927.184 1.1.128 1.907 1.077 1.907 2.185V19.5a2.25 2.25 0 01-2.25 2.25H6.75A2.25 2.25 0 014.5 19.5V6.257c0-1.108.806-2.057 1.907-2.185a48.208 48.208 0 011.927-.184" />
+            </svg>
+            <span>Copiar resumo</span>
+          </button>
+
+          <button id="btn-change-mode" type="button" class="inline-flex items-center justify-center gap-1.5 text-slate-500 hover:text-slate-800 hover:bg-slate-100 font-medium text-sm px-4 py-3.5 rounded-2xl transition-colors">
+            Alterar modo
+          </button>
+        </div>
+      </div>
+
+      <!-- Accordion: Gabarito das Respostas -->
+      <div class="bg-white rounded-3xl shadow-sm border border-slate-200/80 overflow-hidden">
+        <button id="btn-toggle-gabarito" type="button" aria-expanded="false" aria-controls="gabarito-content" class="w-full flex items-center justify-between gap-4 p-5 sm:p-6 text-left hover:bg-slate-50/80 transition-colors focus:outline-none focus:ring-2 focus:ring-inset focus:ring-indigo-500">
+          <div>
+            <h3 class="text-base font-bold text-slate-900">Ver gabarito das minhas respostas</h3>
+            <p class="text-xs text-slate-500 mt-0.5">Confira as 30 afirmações na ordem respondida e a categoria de cada uma.</p>
+          </div>
+          <span class="w-9 h-9 rounded-full bg-slate-100 flex items-center justify-center shrink-0 text-slate-600">
+            <svg id="gabarito-chevron" class="w-5 h-5 transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5" />
+            </svg>
+          </span>
+        </button>
+
+        <div id="gabarito-content" class="hidden border-t border-slate-100">
+          <div id="gabarito-list" class="divide-y divide-slate-100 max-h-[540px] overflow-y-auto">
+            <!-- Preenchido via JS -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Rodapé discreto -->
+  <footer class="py-5 text-center text-xs text-slate-400 px-4">
+    Teste de Perfil Sensorial (VAC) &bull; Visual, Auditivo e Cinestésico
+  </footer>
+
+  <script>
+    (function () {
+      'use strict';
+
+      // =========================================================================
+      // 1. BANCO DE DADOS DAS 30 AFIRMAÇÕES EXATAS
+      // =========================================================================
+      const BASE_QUESTIONS = [
+        // VISUAL (10)
+        { id: 1, category: 'visual', text: 'Escrevo listas daquilo que preciso comprar.' },
+        { id: 2, category: 'visual', text: 'Escrevo na agenda detalhadamente tudo que tenho que fazer.' },
+        { id: 3, category: 'visual', text: 'Gosto de pessoas elegantes e bonitas.' },
+        { id: 4, category: 'visual', text: 'Gosto de galerias de arte.' },
+        { id: 5, category: 'visual', text: 'Localizo-me com facilidade em cidades com o uso de mapas.' },
+        { id: 6, category: 'visual', text: 'Assisto muitos vídeos no celular e adoro TV e cinema.' },
+        { id: 7, category: 'visual', text: 'Gosto de instruções por escrito.' },
+        { id: 8, category: 'visual', text: 'Não gosto de casa bagunçada e suja.' },
+        { id: 9, category: 'visual', text: 'Gosto de belas paisagens.' },
+        { id: 10, category: 'visual', text: 'Gosto de carros último tipo.' },
+
+        // AUDITIVO (10)
+        { id: 11, category: 'auditivo', text: 'Gosto de bater papo.' },
+        { id: 12, category: 'auditivo', text: 'Gosto de programas de rádio.' },
+        { id: 13, category: 'auditivo', text: 'Gosto de ouvir as pessoas falarem.' },
+        { id: 14, category: 'auditivo', text: 'Prefiro os noticiários de rádio e TV do que jornais e revistas.' },
+        { id: 15, category: 'auditivo', text: 'Percebo qualquer barulho diferente onde quer que eu esteja.' },
+        { id: 16, category: 'auditivo', text: 'Gosto muito de músicas.' },
+        { id: 17, category: 'auditivo', text: 'O tom de voz das pessoas me diz quem são.' },
+        { id: 18, category: 'auditivo', text: 'Gosto de ouvir palestrantes.' },
+        { id: 19, category: 'auditivo', text: 'Gosto de falar e não de escrever.' },
+        { id: 20, category: 'auditivo', text: 'Costumo falar sozinho(a) em voz alta.' },
+
+        // CINESTÉSICO (10)
+        { id: 21, category: 'cinestesico', text: 'Quando estou triste, um abraço me conforta.' },
+        { id: 22, category: 'cinestesico', text: 'Não tenho paciência para um noticiário de rádio e TV.' },
+        { id: 23, category: 'cinestesico', text: 'Não ligo para roupas elegantes, prefiro as confortáveis.' },
+        { id: 24, category: 'cinestesico', text: 'Gosto de comer de tudo, não ligo para dietas.' },
+        { id: 25, category: 'cinestesico', text: 'Aprendo com mais facilidade com atividades práticas.' },
+        { id: 26, category: 'cinestesico', text: 'Gosto de abraçar e de tocar as pessoas quando as encontro.' },
+        { id: 27, category: 'cinestesico', text: 'Gosto de praticar esportes.' },
+        { id: 28, category: 'cinestesico', text: 'Admiro as pessoas que colocam a mão na massa.' },
+        { id: 29, category: 'cinestesico', text: 'Sou agitado(a) e inquieto(a).' },
+        { id: 30, category: 'cinestesico', text: 'Quando vou a uma loja, gosto de me sentir acolhido(a) e receber atenção do vendedor.' },
+      ];
+
+      // Metadados visuais e descrições de cada perfil
+      const PROFILE_META = {
+        visual: {
+          name: 'Visual',
+          barColor: 'bg-indigo-600',
+          trackColor: 'bg-indigo-100',
+          badgeBg: 'bg-indigo-50 text-indigo-700 border-indigo-200/80',
+          cardBorder: 'border-indigo-200/80 bg-indigo-50/40',
+          titleColor: 'text-indigo-900',
+          icon: `<svg class="w-5 h-5 text-indigo-600 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M2.036 12.322a1.012 1.012 0 010-.639C3.423 7.51 7.36 4.5 12 4.5c4.638 0 8.573 3.007 9.963 7.178.07.207.07.431 0 .639C20.577 16.49 16.64 19.5 12 19.5c-4.638 0-8.573-3.007-9.963-7.178z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/></svg>`,
+          description:
+            'Pessoas com predominância visual processam informações principalmente por meio de imagens, organização, cores e estética. Costumam aprender melhor com leitura, listas, gráficos, mapas e demonstrações visuais, valorizando ambientes organizados e instruções claras por escrito.',
+        },
+        auditivo: {
+          name: 'Auditivo',
+          barColor: 'bg-amber-500',
+          trackColor: 'bg-amber-100',
+          badgeBg: 'bg-amber-50 text-amber-800 border-amber-200/80',
+          cardBorder: 'border-amber-200/80 bg-amber-50/50',
+          titleColor: 'text-amber-900',
+          icon: `<svg class="w-5 h-5 text-amber-600 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19.114 5.636a9 9 0 010 12.728M16.463 8.288a5.25 5.25 0 010 7.424M6.75 8.25l4.72-4.72a.75.75 0 011.28.53v15.88a.75.75 0 01-1.28.53l-4.72-4.72H4.51c-.88 0-1.704-.507-1.938-1.354A9.01 9.01 0 012.25 12c0-.83.112-1.633.322-2.396C2.806 8.756 3.63 8.25 4.51 8.25H6.75z"/></svg>`,
+          description:
+            'Pessoas com predominância auditiva conectam-se profundamente com sons, ritmo, conversas e nuances no tom de voz. Assimilam melhor conteúdos ouvindo explicações, palestras, podcasts ou debatendo ideias em voz alta, e costumam ser atentas ao que é dito e à forma como é falado.',
+        },
+        cinestesico: {
+          name: 'Cinestésico',
+          barColor: 'bg-emerald-600',
+          trackColor: 'bg-emerald-100',
+          badgeBg: 'bg-emerald-50 text-emerald-700 border-emerald-200/80',
+          cardBorder: 'border-emerald-200/80 bg-emerald-50/40',
+          titleColor: 'text-emerald-900',
+          icon: `<svg class="w-5 h-5 text-emerald-600 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10.05 4.575a1.575 1.575 0 10-3.15 0v3m3.15-3v-1.5a1.575 1.575 0 013.15 0v1.5m-3.15 0l.075 5.925m3.075.75V4.575m0 0a1.575 1.575 0 013.15 0V15M6.9 7.575a1.575 1.575 0 10-3.15 0v8.175a6.75 6.75 0 006.75 6.75h2.018a5.25 5.25 0 003.712-1.538l1.732-1.732a5.25 5.25 0 001.538-3.712l.003-2.024a.668.668 0 01.198-.471 1.575 1.575 0 10-2.228-2.228 3.818 3.818 0 00-1.12 2.687M6.9 7.575V12m6.27 4.318A4.49 4.49 0 0116.35 15"/></svg>`,
+          description:
+            'Pessoas com predominância cinestésica vivenciam o mundo por meio das sensações físicas, do movimento, do conforto e do acolhimento emocional. Aprendem com muito mais facilidade colocando a mão na massa, experimentando na prática e valorizando o contato humano genuíno.',
+        },
+      };
+
+      // Opções de resposta para cada modo
+      const MODE_OPTIONS = {
+        classic: [
+          { label: 'Sim', value: 1, style: 'hover:border-indigo-500 hover:bg-indigo-50/60', activeStyle: 'border-indigo-600 bg-indigo-50 text-indigo-900 ring-2 ring-indigo-600/20' },
+          { label: 'Não', value: 0, style: 'hover:border-slate-400 hover:bg-slate-50', activeStyle: 'border-slate-700 bg-slate-100 text-slate-900 ring-2 ring-slate-400/20' },
+        ],
+        precise: [
+          { label: 'Sim', value: 2, style: 'hover:border-indigo-500 hover:bg-indigo-50/60', activeStyle: 'border-indigo-600 bg-indigo-50 text-indigo-900 ring-2 ring-indigo-600/20' },
+          { label: 'Às vezes', value: 1, style: 'hover:border-amber-500 hover:bg-amber-50/60', activeStyle: 'border-amber-500 bg-amber-50 text-amber-900 ring-2 ring-amber-500/20' },
+          { label: 'Não', value: 0, style: 'hover:border-slate-400 hover:bg-slate-50', activeStyle: 'border-slate-700 bg-slate-100 text-slate-900 ring-2 ring-slate-400/20' },
+        ],
+      };
+
+      // =========================================================================
+      // 2. ESTADO DA APLICAÇÃO
+      // =========================================================================
+      const state = {
+        mode: 'classic', // 'classic' | 'precise'
+        shuffledQuestions: [],
+        currentIndex: 0,
+        answers: [], // Array de objetos { label, value } ou null
+        isTransitioning: false,
+        lastSummaryText: '',
+      };
+
+      // =========================================================================
+      // 3. REFERÊNCIAS DE DOM
+      // =========================================================================
+      const el = {
+        screenStart: document.getElementById('screen-start'),
+        screenQuiz: document.getElementById('screen-quiz'),
+        screenResult: document.getElementById('screen-result'),
+
+        labelModeClassic: document.getElementById('label-mode-classic'),
+        labelModePrecise: document.getElementById('label-mode-precise'),
+        modeRadios: document.querySelectorAll('input[name="quiz-mode"]'),
+        btnStart: document.getElementById('btn-start'),
+
+        progressLabel: document.getElementById('progress-label'),
+        progressPercent: document.getElementById('progress-percent'),
+        progressBar: document.getElementById('progress-bar'),
+        modeBadge: document.getElementById('mode-badge'),
+        questionCard: document.getElementById('question-card'),
+        questionText: document.getElementById('question-text'),
+        answerButtons: document.getElementById('answer-buttons'),
+        btnBack: document.getElementById('btn-back'),
+        btnCancelQuiz: document.getElementById('btn-cancel-quiz'),
+
+        resultKicker: document.getElementById('result-kicker'),
+        resultTitle: document.getElementById('result-title'),
+        resultSubtitle: document.getElementById('result-subtitle'),
+        resultBars: document.getElementById('result-bars'),
+        resultDescriptions: document.getElementById('result-descriptions'),
+        btnRestart: document.getElementById('btn-restart'),
+        btnCopyResult: document.getElementById('btn-copy-result'),
+        btnChangeMode: document.getElementById('btn-change-mode'),
+
+        btnToggleGabarito: document.getElementById('btn-toggle-gabarito'),
+        gabaritoChevron: document.getElementById('gabarito-chevron'),
+        gabaritoContent: document.getElementById('gabarito-content'),
+        gabaritoList: document.getElementById('gabarito-list'),
+
+        toast: document.getElementById('toast'),
+        toastMessage: document.getElementById('toast-message'),
+      };
+
+      // =========================================================================
+      // 4. UTILITÁRIOS
+      // =========================================================================
+
+      /**
+       * Embaralha uma cópia do array usando o algoritmo Fisher-Yates.
+       */
+      function fisherYatesShuffle(items) {
+        const arr = items.slice();
+        for (let i = arr.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [arr[i], arr[j]] = [arr[j], arr[i]];
+        }
+        return arr;
+      }
+
+      /**
+       * Exibe uma tela específica e oculta as demais.
+       */
+      function showScreen(screenName) {
+        el.screenStart.classList.add('hidden');
+        el.screenQuiz.classList.add('hidden');
+        el.screenResult.classList.add('hidden');
+
+        const target =
+          screenName === 'start'
+            ? el.screenStart
+            : screenName === 'quiz'
+            ? el.screenQuiz
+            : el.screenResult;
+
+        target.classList.remove('hidden');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
+      /**
+       * Exibe notificação discreta (toast) sem usar alert().
+       */
+      let toastTimer = null;
+      function showToast(message) {
+        el.toastMessage.textContent = message;
+        el.toast.classList.remove('opacity-0', 'translate-y-3');
+        el.toast.classList.add('opacity-100', 'translate-y-0');
+
+        if (toastTimer) clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          el.toast.classList.remove('opacity-100', 'translate-y-0');
+          el.toast.classList.add('opacity-0', 'translate-y-3');
+        }, 2500);
+      }
+
+      /**
+       * Atualiza o estilo visual dos cards de seleção de modo na tela inicial.
+       */
+      function updateModeSelectorUI() {
+        const isClassic = state.mode === 'classic';
+
+        const applySelected = (labelEl, selected) => {
+          const dotOuter = labelEl.querySelector('.mode-dot');
+          const dotInner = dotOuter.querySelector('span');
+
+          if (selected) {
+            labelEl.classList.remove('border-slate-200', 'bg-white', 'hover:border-slate-300');
+            labelEl.classList.add('border-indigo-600', 'bg-indigo-50/40', 'hover:border-indigo-500');
+            dotOuter.classList.remove('border-slate-300');
+            dotOuter.classList.add('border-indigo-600');
+            dotInner.classList.remove('bg-transparent');
+            dotInner.classList.add('bg-indigo-600');
+          } else {
+            labelEl.classList.remove('border-indigo-600', 'bg-indigo-50/40', 'hover:border-indigo-500');
+            labelEl.classList.add('border-slate-200', 'bg-white', 'hover:border-slate-300');
+            dotOuter.classList.remove('border-indigo-600');
+            dotOuter.classList.add('border-slate-300');
+            dotInner.classList.remove('bg-indigo-600');
+            dotInner.classList.add('bg-transparent');
+          }
+        };
+
+        applySelected(el.labelModeClassic, isClassic);
+        applySelected(el.labelModePrecise, !isClassic);
+      }
+
+      // =========================================================================
+      // 5. FLUXO DO QUESTIONÁRIO
+      // =========================================================================
+
+      /**
+       * Inicia (ou reinicia) o questionário com as 30 perguntas embaralhadas.
+       */
+      function startQuiz() {
+        state.shuffledQuestions = fisherYatesShuffle(BASE_QUESTIONS);
+        state.currentIndex = 0;
+        state.answers = new Array(state.shuffledQuestions.length).fill(null);
+        state.isTransitioning = false;
+
+        // Fecha o accordion de gabarito caso estivesse aberto de uma rodada anterior
+        setGabaritoExpanded(false);
+
+        el.modeBadge.textContent =
+          state.mode === 'classic' ? 'Modo Clássico (Sim / Não)' : 'Modo Preciso (Não / Às vezes / Sim)';
+
+        showScreen('quiz');
+        renderCurrentQuestion();
+      }
+
+      /**
+       * Renderiza a pergunta atual e atualiza barra de progresso e botões.
+       */
+      function renderCurrentQuestion() {
+        const total = state.shuffledQuestions.length;
+        const idx = state.currentIndex;
+        const question = state.shuffledQuestions[idx];
+        const savedAnswer = state.answers[idx];
+
+        // Progresso baseado em quantas perguntas já foram concluídas antes da atual
+        const answeredCount = state.answers.filter((a) => a !== null).length;
+        const percent = Math.round((idx / total) * 100);
+
+        el.progressLabel.textContent = `Pergunta ${idx + 1} de ${total}`;
+        el.progressPercent.textContent = `${percent}%`;
+        el.progressBar.style.width = `${percent}%`;
+
+        // Reinicia animação suave do card
+        el.questionCard.classList.remove('fade-slide-enter');
+        void el.questionCard.offsetWidth; // força reflow para reativar animação
+        el.questionCard.classList.add('fade-slide-enter');
+
+        el.questionText.textContent = question.text;
+        el.btnBack.disabled = idx === 0;
+
+        // Monta botões conforme o modo selecionado
+        const options = MODE_OPTIONS[state.mode];
+        el.answerButtons.className =
+          options.length === 2
+            ? 'mt-8 grid grid-cols-1 sm:grid-cols-2 gap-3'
+            : 'mt-8 grid grid-cols-1 sm:grid-cols-3 gap-3';
+
+        el.answerButtons.innerHTML = '';
+
+        options.forEach((opt) => {
+          const isSelected = savedAnswer && savedAnswer.label === opt.label;
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.dataset.label = opt.label;
+          btn.dataset.value = String(opt.value);
+
+          btn.className = [
+            'w-full py-4 px-5 rounded-2xl border-2 font-semibold text-base transition-all duration-150',
+            'flex items-center justify-center gap-2 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2',
+            'active:scale-[0.98]',
+            isSelected
+              ? opt.activeStyle
+              : `border-slate-200 bg-white text-slate-800 ${opt.style}`,
+          ].join(' ');
+
+          btn.innerHTML = `
+            <span>${opt.label}</span>
+            ${
+              isSelected
+                ? `<svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>`
+                : ''
+            }
+          `;
+
+          btn.addEventListener('click', () => handleAnswer(opt, btn));
+          el.answerButtons.appendChild(btn);
+        });
+      }
+
+      /**
+       * Registra a resposta escolhida e avança automaticamente com transição suave.
+       */
+      function handleAnswer(option, clickedButton) {
+        if (state.isTransitioning) return;
+        state.isTransitioning = true;
+
+        // Salva resposta no índice atual
+        state.answers[state.currentIndex] = {
+          label: option.label,
+          value: option.value,
+        };
+
+        // Destaque visual imediato antes de avançar
+        const siblings = el.answerButtons.querySelectorAll('button');
+        siblings.forEach((b) => {
+          b.classList.remove('border-indigo-600', 'bg-indigo-50', 'text-indigo-900', 'border-amber-500', 'bg-amber-50', 'text-amber-900', 'border-slate-700', 'bg-slate-100', 'ring-2');
+          b.classList.add('border-slate-200', 'bg-white', 'text-slate-600');
+        });
+
+        clickedButton.classList.remove('border-slate-200', 'bg-white', 'text-slate-600');
+        option.activeStyle.split(' ').forEach((cls) => clickedButton.classList.add(cls));
+
+        // Breve pausa para o usuário perceber a seleção antes de trocar a pergunta
+        setTimeout(() => {
+          state.isTransitioning = false;
+          if (state.currentIndex < state.shuffledQuestions.length - 1) {
+            state.currentIndex += 1;
+            renderCurrentQuestion();
+          } else {
+            // Completa a barra para 100% e mostra o resultado
+            el.progressPercent.textContent = '100%';
+            el.progressBar.style.width = '100%';
+            renderResult();
+          }
+        }, 190);
+      }
+
+      /**
+       * Retorna à pergunta anterior mantendo a seleção anterior destacada.
+       */
+      function handleBack() {
+        if (state.isTransitioning || state.currentIndex <= 0) return;
+        state.currentIndex -= 1;
+        renderCurrentQuestion();
+      }
+
+      // =========================================================================
+      // 6. CÁLCULO E RENDERIZAÇÃO DO RESULTADO
+      // =========================================================================
+
+      /**
+       * Calcula as pontuações por canal e renderiza toda a tela de resultado.
+       */
+      function renderResult() {
+        const maxPerCategory = state.mode === 'classic' ? 10 : 20;
+        const scores = {
+          visual: 0,
+          auditivo: 0,
+          cinestesico: 0,
+        };
+
+        state.shuffledQuestions.forEach((q, idx) => {
+          const ans = state.answers[idx];
+          if (ans) {
+            scores[q.category] += ans.value;
+          }
+        });
+
+        const totalPoints = scores.visual + scores.auditivo + scores.cinestesico;
+        const maxScore = Math.max(scores.visual, scores.auditivo, scores.cinestesico);
+
+        // Identifica os canais empatados no topo
+        const categories = ['visual', 'auditivo', 'cinestesico'];
+        const winners = maxScore > 0 ? categories.filter((cat) => scores[cat] === maxScore) : [];
+
+        // Calcula percentuais relativos entre os 3 canais
+        const relativePercents = {
+          visual: totalPoints > 0 ? Math.round((scores.visual / totalPoints) * 100) : 0,
+          auditivo: totalPoints > 0 ? Math.round((scores.auditivo / totalPoints) * 100) : 0,
+          cinestesico: totalPoints > 0 ? Math.round((scores.cinestesico / totalPoints) * 100) : 0,
+        };
+
+        // Ajuste fino para que a soma dos percentuais arredondados feche em 100% quando totalPoints > 0
+        if (totalPoints > 0) {
+          const sumPct = relativePercents.visual + relativePercents.auditivo + relativePercents.cinestesico;
+          if (sumPct !== 100) {
+            const topCat = winners[0] || 'visual';
+            relativePercents[topCat] += 100 - sumPct;
+          }
+        }
+
+        // Define título, subtítulo e kicker conforme o cenário (único, empate duplo, triplo ou zerado)
+        if (totalPoints === 0) {
+          el.resultKicker.textContent = 'Resultado Indefinido';
+          el.resultTitle.textContent = 'Nenhuma afirmação marcada positivamente';
+          el.resultSubtitle.textContent =
+            'Você marcou "Não" em todas as 30 afirmações, por isso não foi possível identificar um canal predominante. Que tal refazer o teste usando o Modo Preciso (com a opção "Às vezes")?';
+        } else if (winners.length === 1) {
+          const winName = PROFILE_META[winners[0]].name;
+          el.resultKicker.textContent = 'Perfil Predominante';
+          el.resultTitle.textContent = `Perfil ${winName}`;
+          el.resultSubtitle.textContent = `O canal ${winName} teve a maior pontuação nas suas respostas, indicando ser a sua principal porta de entrada para perceber e processar informações.`;
+        } else if (winners.length === 2) {
+          const names = winners.map((w) => PROFILE_META[w].name);
+          el.resultKicker.textContent = 'Perfil Misto';
+          el.resultTitle.textContent = `Perfil Misto: ${names[0]} e ${names[1]}`;
+          el.resultSubtitle.textContent = `Houve um empate no topo entre os canais ${names[0]} e ${names[1]}. Você combina com naturalidade características fortes desses dois estilos sensoriais.`;
+        } else {
+          el.resultKicker.textContent = 'Perfil Equilibrado';
+          el.resultTitle.textContent = 'Equilibrado (Visual, Auditivo e Cinestésico)';
+          el.resultSubtitle.textContent =
+            'Os três canais alcançaram exatamente a mesma pontuação! Isso indica uma percepção bastante versátil e equilibrada entre visão, audição e sensações práticas.';
+        }
+
+        // Ordena as barras da maior pontuação para a menor
+        const sortedCategories = categories.slice().sort((a, b) => scores[b] - scores[a]);
+
+        el.resultBars.innerHTML = '';
+        sortedCategories.forEach((cat) => {
+          const meta = PROFILE_META[cat];
+          const score = scores[cat];
+          const relPct = relativePercents[cat];
+          const rawPct = Math.round((score / maxPerCategory) * 100);
+          const isWinner = winners.includes(cat);
+
+          const row = document.createElement('div');
+          row.className = 'space-y-2';
+          row.innerHTML = `
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="flex items-center gap-2">
+                ${meta.icon}
+                <span class="font-bold text-slate-900">${meta.name}</span>
+                ${
+                  isWinner
+                    ? `<span class="text-[11px] font-semibold px-2 py-0.5 rounded-full border ${meta.badgeBg}">Predominante</span>`
+                    : ''
+                }
+              </div>
+              <div class="text-sm text-right">
+                <span class="font-bold text-slate-900">${score}/${maxPerCategory} pts</span>
+                <span class="text-slate-400 mx-1">&bull;</span>
+                <span class="font-semibold text-slate-600">${relPct}%</span>
+              </div>
+            </div>
+            <div class="w-full h-3.5 ${meta.trackColor} rounded-full overflow-hidden">
+              <div class="bar-fill h-full ${meta.barColor} rounded-full" data-target-width="${rawPct}%" style="width: 0%"></div>
+            </div>
+          `;
+          el.resultBars.appendChild(row);
+        });
+
+        // Renderiza descrições do(s) perfil(is) vencedor(es)
+        el.resultDescriptions.innerHTML = '';
+        if (winners.length > 0) {
+          const heading = document.createElement('h3');
+          heading.className = 'text-sm font-bold uppercase tracking-wider text-slate-500';
+          heading.textContent =
+            winners.length === 1
+              ? 'Características do seu perfil'
+              : 'Características dos seus perfis predominantes';
+          el.resultDescriptions.appendChild(heading);
+
+          winners.forEach((cat) => {
+            const meta = PROFILE_META[cat];
+            const card = document.createElement('div');
+            card.className = `p-4 sm:p-5 rounded-2xl border ${meta.cardBorder}`;
+            card.innerHTML = `
+              <div class="flex items-center gap-2 mb-1.5">
+                ${meta.icon}
+                <h4 class="font-bold ${meta.titleColor}">${meta.name}</h4>
+              </div>
+              <p class="text-sm text-slate-700 leading-relaxed">${meta.description}</p>
+            `;
+            el.resultDescriptions.appendChild(card);
+          });
+        } else {
+          const emptyNote = document.createElement('div');
+          emptyNote.className = 'p-4 rounded-2xl border border-slate-200 bg-slate-50 text-sm text-slate-600';
+          emptyNote.textContent =
+            'Dica: ninguém é 100% de um único perfil. Ao refazer, considere marcar "Sim" ou "Às vezes" nas afirmações que fazem parte da sua rotina, mesmo que parcialmente.';
+          el.resultDescriptions.appendChild(emptyNote);
+        }
+
+        // Prepara texto para o botão "Copiar resumo"
+        state.lastSummaryText = [
+          `Meu resultado no Teste de Perfil Sensorial (VAC):`,
+          `${el.resultTitle.textContent}`,
+          `- Visual: ${scores.visual}/${maxPerCategory} pts (${relativePercents.visual}%)`,
+          `- Auditivo: ${scores.auditivo}/${maxPerCategory} pts (${relativePercents.auditivo}%)`,
+          `- Cinestésico: ${scores.cinestesico}/${maxPerCategory} pts (${relativePercents.cinestesico}%)`,
+        ].join('\n');
+
+        // Renderiza o gabarito das 30 respostas
+        renderGabarito();
+
+        // Exibe tela de resultado e dispara animação das barras
+        showScreen('result');
+        requestAnimationFrame(() => {
+          setTimeout(() => {
+            el.resultBars.querySelectorAll('.bar-fill').forEach((bar) => {
+              bar.style.width = bar.dataset.targetWidth;
+            });
+          }, 80);
+        });
+      }
+
+      /**
+       * Popula a lista do gabarito na ordem exata em que o usuário respondeu.
+       */
+      function renderGabarito() {
+        el.gabaritoList.innerHTML = '';
+
+        state.shuffledQuestions.forEach((q, idx) => {
+          const ans = state.answers[idx] || { label: '—', value: 0 };
+          const meta = PROFILE_META[q.category];
+
+          const item = document.createElement('div');
+          item.className = 'p-4 sm:px-6 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 hover:bg-slate-50/70 transition-colors';
+
+          const answerBadgeClass =
+            ans.value === 0
+              ? 'bg-slate-100 text-slate-600'
+              : ans.value === 1 && state.mode === 'precise'
+              ? 'bg-amber-100/80 text-amber-800'
+              : 'bg-indigo-100/80 text-indigo-800';
+
+          item.innerHTML = `
+            <div class="flex items-start gap-3 min-w-0">
+              <span class="text-xs font-bold text-slate-400 mt-0.5 w-6 shrink-0">${String(idx + 1).padStart(2, '0')}.</span>
+              <p class="text-sm text-slate-800 leading-snug">${q.text}</p>
+            </div>
+            <div class="flex items-center gap-2 pl-9 sm:pl-0 shrink-0">
+              <span class="text-xs font-semibold px-2.5 py-1 rounded-full ${answerBadgeClass}">
+                ${ans.label} (+${ans.value})
+              </span>
+              <span class="text-xs font-semibold px-2.5 py-1 rounded-full border ${meta.badgeBg}">
+                ${meta.name}
+              </span>
+            </div>
+          `;
+          el.gabaritoList.appendChild(item);
+        });
+      }
+
+      /**
+       * Controla abertura/fechamento do accordion do gabarito.
+       */
+      function setGabaritoExpanded(expanded) {
+        el.btnToggleGabarito.setAttribute('aria-expanded', String(expanded));
+        if (expanded) {
+          el.gabaritoContent.classList.remove('hidden');
+          el.gabaritoChevron.classList.add('rotate-180');
+        } else {
+          el.gabaritoContent.classList.add('hidden');
+          el.gabaritoChevron.classList.remove('rotate-180');
+        }
+      }
+
+      /**
+       * Copia o resumo do resultado usando textarea temporário e execCommand('copy')
+       * para garantir compatibilidade em iframes e dispositivos móveis.
+       */
+      function copyResultSummary() {
+        try {
+          const tempInput = document.createElement('textarea');
+          tempInput.value = state.lastSummaryText;
+          tempInput.setAttribute('readonly', '');
+          tempInput.style.position = 'fixed';
+          tempInput.style.opacity = '0';
+          document.body.appendChild(tempInput);
+          tempInput.select();
+          document.execCommand('copy');
+          document.body.removeChild(tempInput);
+          showToast('Resumo do resultado copiado!');
+        } catch (err) {
+          showToast('Não foi possível copiar automaticamente.');
+        }
+      }
+
+      // =========================================================================
+      // 7. EVENT LISTENERS
+      // =========================================================================
+
+      // Seleção de modo na tela inicial
+      el.modeRadios.forEach((radio) => {
+        radio.addEventListener('change', (e) => {
+          state.mode = e.target.value;
+          updateModeSelectorUI();
+        });
+      });
+
+      // Iniciar teste
+      el.btnStart.addEventListener('click', startQuiz);
+
+      // Voltar pergunta anterior
+      el.btnBack.addEventListener('click', handleBack);
+
+      // Voltar ao início durante o teste
+      el.btnCancelQuiz.addEventListener('click', () => {
+        showScreen('start');
+      });
+
+      // Refazer teste (reinicia tudo e embaralha novamente)
+      el.btnRestart.addEventListener('click', startQuiz);
+
+      // Voltar à tela inicial para trocar de modo
+      el.btnChangeMode.addEventListener('click', () => {
+        showScreen('start');
+      });
+
+      // Copiar resultado
+      el.btnCopyResult.addEventListener('click', copyResultSummary);
+
+      // Accordion do gabarito
+      el.btnToggleGabarito.addEventListener('click', () => {
+        const isExpanded = el.btnToggleGabarito.getAttribute('aria-expanded') === 'true';
+        setGabaritoExpanded(!isExpanded);
+      });
+
+      // Inicializa estado visual dos rádios
+      updateModeSelectorUI();
+    })();
+  </script>
+</body>
+</html>
